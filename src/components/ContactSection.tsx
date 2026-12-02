@@ -90,8 +90,9 @@ export function ContactSection() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-[26px] bg-gradient-to-b from-[#180909]/90 via-[#0d0707]/95 to-[#070404] border border-[#2a1313] p-6 sm:p-8 space-y-4 shadow-2xl"
+            className="relative rounded-[26px] bg-gradient-to-b from-[#1d0a0a]/95 via-[#0d0707]/95 to-[#060303] border border-[#ff5c58]/35 p-6 sm:p-8 space-y-4 shadow-[0_24px_70px_-24px_rgba(255,92,88,0.35)] overflow-hidden"
           >
+            <div className="absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#ff5c58] to-transparent" />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
