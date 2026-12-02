@@ -13,6 +13,12 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 w-full pt-5 md:pt-7 px-4 sm:px-6 lg:px-12 z-50">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-black focus:text-xs focus:font-medium"
+      >
+        Skip to main content
+      </a>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Brand mark */}
         <a
@@ -38,7 +44,7 @@ export function Navbar() {
 
         {/* Center Main Nav Pill */}
         <nav
-          aria-label="Main Navigation"
+          aria-label="Primary"
           className="hidden md:flex items-center gap-1 p-1.5 pl-3 bg-[#0c0c0e]/95 backdrop-blur-xl border border-zinc-800/90 rounded-full shadow-2xl shadow-black/80"
         >
           {NAV_LINKS.map((item, idx) => (

@@ -1,5 +1,3 @@
-import { motion } from 'motion/react'
-
 const SERVICES = [
   {
     span: 'lg:col-span-5',
@@ -33,7 +31,7 @@ const SERVICES = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#030303] text-white overflow-hidden scroll-mt-20">
+    <section id="services" className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#050505] text-white overflow-hidden scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <div className="text-center space-y-2.5 mb-10">
           <span className="inline-block px-3.5 py-0.5 rounded-full border border-[#ff5c58]/40 bg-[#140808]/80 text-[#ff5c58] text-xs font-medium">
@@ -47,23 +45,21 @@ export function ServicesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Open architectural hairline grid to differentiate from Process and Work cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#2f1515] bg-[#090505]">
           {SERVICES.map((item, idx) => (
-            <motion.div
+            <div
               key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className={`${item.span} relative rounded-[24px] bg-gradient-to-b from-[#180909]/90 via-[#0d0707]/95 to-[#070404] border border-[#2a1313] p-6 sm:p-7 hover:border-[#4d1f1f] transition-colors shadow-2xl shadow-black/80`}
+              className={`${item.span} relative p-6 sm:p-8 hover:bg-[#160808]/70 transition-colors border-[#2f1515] ${
+                idx < 2 ? 'border-b' : idx === 2 ? 'border-b lg:border-b-0' : ''
+              } ${idx % 2 === 0 ? 'lg:border-r' : ''}`}
             >
-              <div className="absolute top-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-[#ff5c58]/70 to-transparent" />
-              <span className="text-[11px] uppercase tracking-[0.18em] text-[#ff5c58] font-medium">
+              <span className="text-[11px] uppercase tracking-[0.16em] text-[#ff5c58] font-medium">
                 {item.accent}
               </span>
               <h3 className="mt-2 text-xl font-semibold text-white">{item.title}</h3>
-              <p className="mt-2.5 text-zinc-400 text-sm leading-relaxed">{item.description}</p>
-            </motion.div>
+              <p className="mt-2.5 text-zinc-400 text-sm leading-relaxed max-w-[60ch]">{item.description}</p>
+            </div>
           ))}
         </div>
       </div>

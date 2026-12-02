@@ -1,4 +1,3 @@
-import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
 interface WorkItem {
@@ -127,13 +126,9 @@ export function WorkSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {ALLOWED_WORK.map((item, idx) => (
-            <motion.article
+          {ALLOWED_WORK.map((item) => (
+            <article
               key={item.name}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
               className="relative rounded-[24px] bg-gradient-to-b from-[#1a0909]/90 via-[#0d0707]/95 to-[#060303] border border-[#2f1515] p-6 flex flex-col justify-between hover:border-[#ff5c58]/45 transition-colors shadow-2xl shadow-black/80 overflow-hidden"
             >
               <div className="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#ff5c58]/70 to-transparent" />
@@ -164,7 +159,7 @@ export function WorkSection() {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

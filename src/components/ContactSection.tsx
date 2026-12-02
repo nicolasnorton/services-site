@@ -118,11 +118,12 @@ export function ContactSection() {
                 <label htmlFor="svc-name" className="block text-xs text-zinc-300 mb-1">Name</label>
                 <input
                   id="svc-name"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Riley Patel (example data)"
-                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus:outline-none focus:border-[#ff5c58]"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus-visible:outline-2 focus-visible:outline-[#ff5c58] focus-visible:outline-offset-2 focus:border-[#ff5c58]"
                 />
               </div>
               <div>
@@ -130,11 +131,12 @@ export function ContactSection() {
                 <input
                   id="svc-email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="riley.patel@example.com"
-                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus:outline-none focus:border-[#ff5c58]"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus-visible:outline-2 focus-visible:outline-[#ff5c58] focus-visible:outline-offset-2 focus:border-[#ff5c58]"
                 />
               </div>
             </div>
@@ -144,11 +146,12 @@ export function ContactSection() {
                 <label htmlFor="svc-company" className="block text-xs text-zinc-300 mb-1">Company</label>
                 <input
                   id="svc-company"
+                  autoComplete="organization"
                   required
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Example US SMB (example data)"
-                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus:outline-none focus:border-[#ff5c58]"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus-visible:outline-2 focus-visible:outline-[#ff5c58] focus-visible:outline-offset-2 focus:border-[#ff5c58]"
                 />
               </div>
               <div>
@@ -159,7 +162,7 @@ export function ContactSection() {
                   value={need}
                   onChange={(e) => setNeed(e.target.value)}
                   placeholder="CRM setup (example data)"
-                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus:outline-none focus:border-[#ff5c58]"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/60 border border-zinc-800 text-white focus-visible:outline-2 focus-visible:outline-[#ff5c58] focus-visible:outline-offset-2 focus:border-[#ff5c58]"
                 />
               </div>
             </div>

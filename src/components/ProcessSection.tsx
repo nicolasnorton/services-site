@@ -1,5 +1,3 @@
-import { motion } from 'motion/react'
-
 const STEPS = [
   {
     step: '01',
@@ -23,7 +21,7 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section id="process" className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#030303] text-white scroll-mt-20">
+    <section id="process" className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#050505] text-white scroll-mt-20 border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center space-y-2.5 mb-10">
           <span className="inline-block px-3.5 py-0.5 rounded-full border border-[#ff5c58]/40 bg-[#140808]/80 text-[#ff5c58] text-xs font-medium">
@@ -34,15 +32,11 @@ export function ProcessSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          {STEPS.map((s, idx) => (
-            <motion.div
+        <ol className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {STEPS.map((s) => (
+            <li
               key={s.step}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="relative rounded-[26px] bg-gradient-to-b from-[#180909]/90 via-[#0d0707]/95 to-[#070404] border border-[#2a1313] p-6 sm:p-7 flex flex-col justify-between shadow-2xl shadow-black/80"
+              className="relative rounded-[20px] bg-gradient-to-b from-[#180909]/90 via-[#0d0707]/95 to-[#070404] border border-[#2a1313] p-6 sm:p-7 flex flex-col justify-between shadow-2xl shadow-black/80"
             >
               <div className="absolute top-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-[#ff5c58]/70 to-transparent" />
               <div>
@@ -53,9 +47,9 @@ export function ProcessSection() {
                 <h3 className="mt-1.5 text-xl font-semibold text-white">{s.title}</h3>
                 <p className="mt-2.5 text-zinc-400 text-sm leading-relaxed">{s.desc}</p>
               </div>
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

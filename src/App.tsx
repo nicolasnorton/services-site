@@ -35,7 +35,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#050505] text-white flex flex-col justify-between overflow-x-hidden">
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Hero />
         <ServicesSection />
         <ProcessSection />
