@@ -40,6 +40,14 @@ const ALLOWED_WORK: WorkItem[] = [
     href: 'https://polinauta.com/',
   },
   {
+    name: 'FigoWebs (Lasintentica)',
+    category: 'Studio Showcase • Interactive Web',
+    isDemo: false,
+    summary:
+      'Independent web design studio with an interactive draggable wall showcasing custom brand atmospheres and concept builds.',
+    href: 'https://www.lasintentica.com/',
+  },
+  {
     name: 'Norton World — 3D Portfolio',
     category: 'Interactive Portfolio • Three.js & WebGL',
     isDemo: false,
