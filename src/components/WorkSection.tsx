@@ -5,6 +5,7 @@ interface WorkItem {
   category: string
   isDemo: boolean
   summary: string
+  href: string
   preview?: 'pipeline' | 'guardrail' | 'cpql'
 }
 
@@ -14,24 +15,37 @@ const ALLOWED_WORK: WorkItem[] = [
     category: 'Client Project • Web & Intake',
     isDemo: false,
     summary: 'Digital presence and service inquiry flow built for an aesthetic clinic.',
+    href: 'https://mm-centro-estetico.nicolasnorton.workers.dev/',
   },
   {
     name: 'Vinardos',
     category: 'Client Project • Brand & Web',
     isDemo: false,
     summary: 'Web experience and structured customer journey for the Vinardos brand.',
+    href: 'https://vinardos.com/',
   },
   {
     name: 'HIMIKO',
-    category: 'Client Project • Web & Product',
+    category: 'Client Project • Web & Studio',
     isDemo: false,
-    summary: 'Frontend implementation and product presentation for HIMIKO.',
+    summary: 'Web experience and studio showcase for HIMIKO — A Society of Visual Creators.',
+    href: 'https://himikostudio.com/',
   },
   {
-    name: 'KIRUPET',
-    category: 'Client Project • Pet App',
+    name: 'Polinauta',
+    category: 'Client Project • Data & Strategy',
     isDemo: false,
-    summary: 'Product interface and user flows for the KIRUPET pet application.',
+    summary:
+      'Digital political consultancy platform for Latin America featuring data intelligence, strategy, and Simulador Social.',
+    href: 'https://polinauta.com/',
+  },
+  {
+    name: 'Norton World — 3D Portfolio',
+    category: 'Interactive Portfolio • Three.js & WebGL',
+    isDemo: false,
+    summary:
+      'Drivable 4-island Three.js portfolio world with procedural PBR textures, suspension bridges, and interactive /html fallback.',
+    href: 'https://norton-world.pages.dev/',
   },
   {
     name: 'Ridgeline Heating & Air (Demo)',
@@ -40,6 +54,7 @@ const ALLOWED_WORK: WorkItem[] = [
     preview: 'pipeline',
     summary:
       'Fictional Charlotte HVAC demo: React landing page + Supabase Edge Function + GoHighLevel contact, pipeline opportunity, and 30-min estimate booking.',
+    href: 'https://ridgeline-hvac.pages.dev/',
   },
   {
     name: 'Willowbrook Family Dental (Demo)',
@@ -48,6 +63,7 @@ const ALLOWED_WORK: WorkItem[] = [
     preview: 'guardrail',
     summary:
       'Fictional Austin dental demo: fixed-KB AI receptionist with qualification, GHL calendar booking, 911 guardrails, and human handoff tasks.',
+    href: 'https://willowbrook-dental-d1d.pages.dev/',
   },
   {
     name: 'Ridgeline Ads & Lead Reporting (Demo)',
@@ -56,6 +72,16 @@ const ALLOWED_WORK: WorkItem[] = [
     preview: 'cpql',
     summary:
       'Fictional Looker Studio reporting shell combining live demo GA4 events with clearly labeled Example data ad spend.',
+    href: 'https://ridgeline-insights.pages.dev/',
+  },
+  {
+    name: 'Beacon AI (Demo)',
+    category: 'Fictional Portfolio Demo • AI Platform',
+    isDemo: true,
+    preview: 'guardrail',
+    summary:
+      'AI receptionist marketing site highlighting fixed-KB responses, GHL calendar booking, and forced human escalation.',
+    href: 'https://beacon-ai-273.pages.dev/',
   },
 ]
 
@@ -152,11 +178,18 @@ export function WorkSection() {
                 <p className="mt-2 text-zinc-400 text-sm leading-relaxed">{item.summary}</p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                <span>{item.isDemo ? 'System demonstration' : 'Selected work'}</span>
-                <a href="#contact" className="inline-flex items-center gap-1 text-[#ff5c58] hover:text-white transition-colors">
-                  <span>Inquire</span>
+              <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-xs">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#ff5c58] hover:text-white transition-colors"
+                >
+                  <span>{item.isDemo ? 'Open Live Demo' : 'Visit Site'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a href="#contact" className="text-zinc-400 hover:text-white transition-colors">
+                  Inquire
                 </a>
               </div>
             </article>
